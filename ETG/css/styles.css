@@ -1,0 +1,117 @@
+:root{
+  --black:#000;
+  --white:#fff;
+  --gold:#D4AF37;
+  --max-width:1100px;
+}
+*{box-sizing:border-box}
+body{font-family:'Poppins',Arial,sans-serif;margin:0;color:var(--black);background:#fff;line-height:1.45}
+.container{max-width:var(--max-width);margin:0 auto;padding:0 20px}
+
+/* Header */
+.site-header{background:linear-gradient(0deg,rgba(0,0,0,0.55),rgba(0,0,0,0));position:fixed;width:100%;top:0;z-index:30}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+.brand{color:var(--white);margin:0;font-size:18px}
+
+/* Nav */
+.nav button{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.2);padding:8px 12px;border-radius:6px;cursor:pointer}
+
+/* Language Dropdown */
+.lang-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.lang-toggle {
+  background: rgba(17,17,17,0.85); /* შავ-გამჭვირვალე ღილაკი */
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.3s;
+}
+.lang-toggle:hover {
+  background: rgba(17,17,17,0.95);
+}
+
+.lang-menu {
+  display: none;
+  position: absolute;
+  top: 40px;
+  right: 0;
+  background: rgba(255,255,255,0.15); 
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+  overflow: hidden;
+  z-index: 999;
+  min-width: 50px;  /* შედარებით პატარა */
+  max-width: 150px;  /* არ გაბეროს */
+  padding: 4px 0;
+}
+
+.lang-menu li {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+.lang-menu li:hover {
+  background: rgba(212,175,55,0.1); /* ოქროს-თბილი hover ეფექტი */
+}
+
+/* Hero */
+.hero{position:relative;height:70vh;min-height:480px;display:flex;align-items:center;justify-content:center;color:var(--white)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.5)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.25),rgba(0,0,0,0.5))}
+.hero-content{position:relative;text-align:center;z-index:5;padding:0 20px}
+.hero-content h2{font-size:44px;margin:0 0 8px}
+.hero-content .sub{font-size:18px;margin-bottom:18px}
+.btn{display:inline-block;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:600}
+.primary{background:var(--gold);color:var(--white)}
+.primary2{background:rgb(0, 128, 248);color:var(--white)}
+.primary3{background:rgb(0, 248, 141);color:var(--white)}
+
+.outline{border:2px solid var(--white);color:var(--white);background:transparent}
+
+/* Services preview */
+.services-preview{margin-top:0;background:transparent;padding:30px 0}
+.service-icons{display:flex;gap:20px;list-style:none;padding:18px;margin:0;justify-content:space-around;background:var(--white);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.08)}
+.service-icons li{display:flex;flex-direction:column;align-items:center;gap:8px;color:#333}
+.icon{font-size:22px}
+.cta-contact{text-align:center;margin-top:18px}
+.btn.wide{width:320px}
+
+/* Services list */
+.services-list{padding:40px 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,0.06);text-align:left}
+.card img{width:100%;height:170px;object-fit:cover}
+.card h4{margin:14px 16px 6px}
+.card p{margin:0 16px 12px}
+.price{font-weight:700;margin:0 16px 18px}
+
+/* About & Contact */
+.about{padding:40px 0}
+.why-list{list-style:disc;padding-left:20px}
+.contact{padding:30px 0}
+.contact-buttons{display:flex;gap:12px;margin-top:8px}
+
+/* Footer */
+.site-footer{background:#111;color:#fff;padding:18px 0;margin-top:20px;text-align:center}
+
+/* Responsive */
+@media(max-width:900px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .hero-content h2{font-size:32px}
+}
+@media(max-width:600px){
+  .cards{grid-template-columns:1fr}
+  .service-icons{flex-direction:column;gap:10px}
+  .hero{height:56vh}
+  .btn.wide{width:100%}
+}
